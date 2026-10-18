@@ -1,0 +1,30 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "${modId}"
+version = "${modVersion}"
+displayName = "TFC Ore Outline"
+description = '''A client-side ESP prospecting helper for TerraFirmaCraft.'''
+
+[[dependencies.${modId}]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neoForgeVersion},)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.${modId}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraftVersion}]"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.${modId}]]
+modId = "tfc"
+type = "required"
+versionRange = "[${tfcVersion},)"
+ordering = "AFTER"
+side = "CLIENT"
