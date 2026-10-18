@@ -86,6 +86,11 @@ final class OreOutlineState
         return remainingTicks > 0;
     }
 
+    boolean hasHits()
+    {
+        return !hits.isEmpty();
+    }
+
     List<OreScanner.Hit> hits()
     {
         return Collections.unmodifiableList(hits);

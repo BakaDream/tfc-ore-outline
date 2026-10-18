@@ -4,6 +4,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.LevelEvent.Unload;
 import net.minecraft.client.Minecraft;
@@ -50,6 +51,15 @@ public final class OreOutlineClient
         if (event.getLevel().isClientSide() && event.getEntity() instanceof LocalPlayer player)
         {
             STATE.tryScan(event.getLevel(), player, event.getPos());
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRenderLevel(RenderLevelStageEvent event)
+    {
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES)
+        {
+            OreOutlineRenderer.render(event);
         }
     }
 
