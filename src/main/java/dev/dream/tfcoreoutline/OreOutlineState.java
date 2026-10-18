@@ -1,0 +1,104 @@
+package dev.dream.tfcoreoutline;
+
+import java.util.List;
+import java.util.Collections;
+import java.util.ArrayList;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+
+final class OreOutlineState
+{
+    private final List<OreScanner.Hit> hits = new ArrayList<>();
+    private OreScanner.ScanResult result = OreScanner.ScanResult.empty();
+    private int remainingTicks = 0;
+    private int scanCooldownTicks = 0;
+    private int sessionGeneration = 0;
+    private ResourceLocation lastTriggerItem = null;
+
+    void reset()
+    {
+        sessionGeneration++;
+        hits.clear();
+        result = OreScanner.ScanResult.empty();
+        remainingTicks = 0;
+        scanCooldownTicks = 0;
+    }
+
+    void tick()
+    {
+        if (scanCooldownTicks > 0)
+        {
+            scanCooldownTicks--;
+        }
+        if (remainingTicks > 0 && --remainingTicks == 0)
+        {
+            finish();
+        }
+    }
+
+    void tickBehavior()
+    {
+        final ResourceLocation configured = ResourceLocation.tryParse(OreOutlineConfig.TRIGGER_ITEM.get());
+        if (configured != null && !configured.equals(lastTriggerItem))
+        {
+            lastTriggerItem = configured;
+            finish();
+        }
+    }
+
+    void tryScan(Level level, LocalPlayer player, BlockPos clickedPos)
+    {
+        if (scanCooldownTicks > 0 || !level.isClientSide() || !isTriggerItem(player.getMainHandItem()))
+        {
+            return;
+        }
+        if (!OreOutlineConfig.TRIGGER_WHILE_SNEAKING.get() && player.isShiftKeyDown())
+        {
+            return;
+        }
+        final int radius = OreOutlineConfig.normalizedRadius();
+        final int generation = ++sessionGeneration;
+        final OreScanner.ScanResult scanned = OreScanner.scan(level, clickedPos, radius, Integer.MAX_VALUE);
+        if (generation != sessionGeneration)
+        {
+            return;
+        }
+        finish();
+        result = scanned;
+        hits.addAll(scanned.hits().values());
+        remainingTicks = OreOutlineConfig.OUTLINE_DURATION_TICKS.get();
+        scanCooldownTicks = OreOutlineConfig.COOLDOWN_TICKS.get();
+    }
+
+    void finish()
+    {
+        hits.clear();
+        result = OreScanner.ScanResult.empty();
+        remainingTicks = 0;
+    }
+
+    boolean visible()
+    {
+        return remainingTicks > 0;
+    }
+
+    List<OreScanner.Hit> hits()
+    {
+        return Collections.unmodifiableList(hits);
+    }
+
+    OreScanner.ScanResult result()
+    {
+        return result;
+    }
+
+    boolean isTriggerItem(ItemStack stack)
+    {
+        final ResourceLocation id = ResourceLocation.tryParse(OreOutlineConfig.TRIGGER_ITEM.get());
+        return id != null && BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(id);
+    }
+}
