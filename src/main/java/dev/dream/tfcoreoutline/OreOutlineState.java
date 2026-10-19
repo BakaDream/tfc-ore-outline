@@ -10,6 +10,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 
 final class OreOutlineState
 {
@@ -126,5 +127,27 @@ final class OreOutlineState
     {
         final ResourceLocation id = ResourceLocation.tryParse(OreOutlineConfig.TRIGGER_ITEM.get());
         return id != null && BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(id);
+    }
+
+    OreScanner.Hit hitAt(Level level, BlockPos pos)
+    {
+        for (OreScanner.Hit hit : hits)
+        {
+            if (hit.pos().equals(pos) && isValidNow(level, hit))
+            {
+                return hit;
+            }
+        }
+        return null;
+    }
+
+    private boolean isValidNow(Level level, OreScanner.Hit hit)
+    {
+        if (!level.hasChunkAt(hit.pos()))
+        {
+            return false;
+        }
+        final BlockState state = level.getBlockState(hit.pos());
+        return state.getBlock() == hit.block() && OreResource.byBlock(state.getBlock()) == hit.resource();
     }
 }
