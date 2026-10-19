@@ -1,7 +1,7 @@
 package dev.dream.tfcoreoutline;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
@@ -22,8 +22,8 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 public final class OreOutlineClient
 {
     private static final OreOutlineState STATE = new OreOutlineState();
-    private static final ResourceLocation CROSSHAIR_LAYER = ResourceLocation.fromNamespaceAndPath(TFCOreOutline.MOD_ID, "crosshair_ore");
     private static final ResourceLocation SUMMARY_LAYER = ResourceLocation.fromNamespaceAndPath(TFCOreOutline.MOD_ID, "summary");
+    private static final ResourceLocation CROSSHAIR_LAYER = ResourceLocation.fromNamespaceAndPath(TFCOreOutline.MOD_ID, "crosshair_ore");
 
     private OreOutlineClient() {}
 

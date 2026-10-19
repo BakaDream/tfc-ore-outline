@@ -5,7 +5,6 @@ import java.util.Collections;
 import java.util.ArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -42,7 +41,12 @@ final class OreOutlineState
         {
             rangeHudTicks--;
         }
-        if (remainingTicks > 0 && --remainingTicks == 0)
+        if (remainingTicks <= 0)
+        {
+            return;
+        }
+        remainingTicks--;
+        if (remainingTicks == 0)
         {
             finish();
         }

@@ -1,6 +1,5 @@
 package dev.dream.tfcoreoutline;
 
-import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
 
@@ -9,7 +8,7 @@ public final class TFCOreOutline
 {
     public static final String MOD_ID = "tfc_ore_outline";
 
-    public TFCOreOutline(IEventBus modBus, ModContainer container)
+    public TFCOreOutline(ModContainer container)
     {
         OreOutlineConfig.register(container);
     }
