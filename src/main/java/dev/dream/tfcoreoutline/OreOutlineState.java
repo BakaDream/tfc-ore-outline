@@ -79,6 +79,7 @@ final class OreOutlineState
         {
             return;
         }
+        player.getCooldowns().addCooldown(player.getMainHandItem().getItem(), OreOutlineConfig.COOLDOWN_TICKS.get());
         finish();
         result = scanned;
         hits.addAll(scanned.hits().values());

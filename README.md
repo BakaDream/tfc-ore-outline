@@ -37,6 +37,9 @@ dependency because TFC requires it.
   rendering. Broken or replaced blocks disappear immediately.
 - Sneaking does not trigger by default, preserving TFC's Shift + right-click
   ingot-pile interaction.
+- A successful scan starts the vanilla hotbar cooldown overlay. The overlay is
+  visual only: mod cooldown checks do not suppress the trigger item's original
+  use behavior.
 - Small ore groundcover and surface deposits are excluded by default; both have
   separate opt-in toggles.
 - Third-party blocks in `#c:ores` are excluded by default.
