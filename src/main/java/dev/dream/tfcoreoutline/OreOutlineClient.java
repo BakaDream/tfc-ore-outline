@@ -1,10 +1,14 @@
 package dev.dream.tfcoreoutline;
 
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.LevelEvent.Unload;
 import net.minecraft.client.Minecraft;
@@ -15,6 +19,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 public final class OreOutlineClient
 {
     private static final OreOutlineState STATE = new OreOutlineState();
+    private static final ResourceLocation CROSSHAIR_LAYER = ResourceLocation.fromNamespaceAndPath(TFCOreOutline.MOD_ID, "crosshair_ore");
 
     private OreOutlineClient() {}
 
@@ -52,6 +57,33 @@ public final class OreOutlineClient
         {
             STATE.tryScan(event.getLevel(), player, event.getPos());
         }
+    }
+
+    @SubscribeEvent
+    public static void onMouseScroll(InputEvent.MouseScrollingEvent event)
+    {
+        final Minecraft minecraft = Minecraft.getInstance();
+        final LocalPlayer player = minecraft.player;
+        if (minecraft.level == null || player == null || minecraft.screen != null || !player.isShiftKeyDown())
+        {
+            return;
+        }
+        if (!STATE.isTriggerItem(player.getMainHandItem()))
+        {
+            return;
+        }
+        if (event.getScrollDeltaY() == 0)
+        {
+            return;
+        }
+        STATE.adjustRadius(event.getScrollDeltaY() > 0 ? 1 : -1);
+        event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void registerGuiLayers(RegisterGuiLayersEvent event)
+    {
+        event.registerAbove(VanillaGuiLayers.CROSSHAIR, CROSSHAIR_LAYER, OreHud::renderRange);
     }
 
     @SubscribeEvent

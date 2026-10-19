@@ -3,6 +3,7 @@ package dev.dream.tfcoreoutline;
 import java.util.List;
 import java.util.Collections;
 import java.util.ArrayList;
+import net.minecraft.core.BlockPos;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,6 +17,7 @@ final class OreOutlineState
     private OreScanner.ScanResult result = OreScanner.ScanResult.empty();
     private int remainingTicks = 0;
     private int scanCooldownTicks = 0;
+    private int rangeHudTicks = 0;
     private int sessionGeneration = 0;
     private ResourceLocation lastTriggerItem = null;
 
@@ -26,6 +28,7 @@ final class OreOutlineState
         result = OreScanner.ScanResult.empty();
         remainingTicks = 0;
         scanCooldownTicks = 0;
+        rangeHudTicks = 0;
     }
 
     void tick()
@@ -33,6 +36,10 @@ final class OreOutlineState
         if (scanCooldownTicks > 0)
         {
             scanCooldownTicks--;
+        }
+        if (rangeHudTicks > 0)
+        {
+            rangeHudTicks--;
         }
         if (remainingTicks > 0 && --remainingTicks == 0)
         {
@@ -74,6 +81,15 @@ final class OreOutlineState
         scanCooldownTicks = OreOutlineConfig.COOLDOWN_TICKS.get();
     }
 
+    void adjustRadius(int delta)
+    {
+        final int min = Math.min(OreOutlineConfig.MIN_RADIUS.get(), OreOutlineConfig.MAX_RADIUS.get());
+        final int max = Math.max(OreOutlineConfig.MIN_RADIUS.get(), OreOutlineConfig.MAX_RADIUS.get());
+        final int next = Math.clamp(OreOutlineConfig.RADIUS.get() + delta, min, max);
+        OreOutlineConfig.RADIUS.set(next);
+        rangeHudTicks = OreOutlineConfig.RANGE_HUD_DURATION_TICKS.get();
+    }
+
     void finish()
     {
         hits.clear();
@@ -99,6 +115,11 @@ final class OreOutlineState
     OreScanner.ScanResult result()
     {
         return result;
+    }
+
+    int rangeHudTicks()
+    {
+        return rangeHudTicks;
     }
 
     boolean isTriggerItem(ItemStack stack)
