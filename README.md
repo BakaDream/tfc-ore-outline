@@ -13,10 +13,11 @@ above the experience bar.
 - Right-click with the trigger item: scan.
 - Shift + mouse wheel with the trigger item: change detection radius.
 
-The trigger item, timings, colors, line width, and scan radius are configurable
-in `config/tfc_ore_outline-client.toml`. Configuration changes made while the
-client is running are picked up on the next scan; changing the trigger item
-clears the previous scan result.
+The trigger item, timings, colors, line width, and scan radius can be configured
+in-game from the mod list: **Mods > TFC Ore Outline > Config**. The same values
+are stored in `config/tfc_ore_outline-client.toml`. Configuration changes made
+while the client is running are picked up without restarting; changing the
+trigger item clears the previous scan result.
 
 ## Development
 

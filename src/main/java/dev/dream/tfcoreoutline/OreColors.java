@@ -51,12 +51,17 @@ final class OreColors
 
     private static int parseColor(String value, int fallback)
     {
+        if (!OreOutlineConfig.isValidColor(value))
+        {
+            return fallback;
+        }
         try
         {
             final String normalized = value.startsWith("0x") || value.startsWith("0X")
                 ? value.substring(2)
                 : value;
-            return (int) Long.parseLong(normalized, 16);
+            final long parsed = Long.parseLong(normalized, 16);
+            return (int) (normalized.length() == 6 ? parsed | 0xFF000000L : parsed);
         }
         catch (NumberFormatException ignored)
         {
