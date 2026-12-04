@@ -1,5 +1,7 @@
 # TFC Ore Outline
 
+[English](README.md) | [简体中文](readme-zh.md)
+
 TFC Ore Outline is a client-only prospecting helper for Minecraft 1.21.1,
 NeoForge, and TerraFirmaCraft 4.2.x.
 
